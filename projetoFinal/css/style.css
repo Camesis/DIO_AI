@@ -1,0 +1,738 @@
+/* ================================================================
+   🌿 Calculadora de Emissões de CO²  —  Stylesheet
+   BEM naming convention | Mobile-first
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   1. CUSTOM PROPERTIES
+   ---------------------------------------------------------------- */
+:root {
+  /* Color palette */
+  --primary:      #10b981;
+  --secondary:    #059669;
+  --accent:       #34d399;
+  --danger:       #ef4444;
+  --warning:      #f59e0b;
+  --info:         #3b82f6;
+  --text:         #1f2937;
+  --text-light:   #6b7280;
+  --bg:           #f3f4f6;
+  --white:        #ffffff;
+
+  /* Spacing scale */
+  --spacing-xs:   0.5rem;
+  --spacing-sm:   1rem;
+  --spacing-md:   1.5rem;
+  --spacing-lg:   2rem;
+  --spacing-xl:   3rem;
+
+  /* Border radius */
+  --radius:       0.5rem;
+  --radius-lg:    1rem;
+
+  /* Shadows */
+  --shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md:    0 4px 6px rgba(0, 0, 0, 0.10), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --shadow-lg:    0 10px 15px rgba(0, 0, 0, 0.10), 0 4px 6px rgba(0, 0, 0, 0.05);
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+/* ----------------------------------------------------------------
+   2. BASE RESET
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin:     0;
+  padding:    0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height:   100vh;
+  font-family:  var(--font-family);
+  color:        var(--text);
+  background:   linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+  line-height:  1.6;
+}
+
+/* ----------------------------------------------------------------
+   3. UTILITY CLASSES
+   ---------------------------------------------------------------- */
+.hidden {
+  display: none !important;
+}
+
+.section-title {
+  font-size:     1.75rem;
+  font-weight:   700;
+  color:         var(--text);
+  margin-bottom: var(--spacing-md);
+  line-height:   1.2;
+}
+
+/* ----------------------------------------------------------------
+   4. CONTAINER
+   ---------------------------------------------------------------- */
+.container {
+  width:       100%;
+  max-width:   1200px;
+  margin-left:  auto;
+  margin-right: auto;
+  padding-left:  var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+/* ----------------------------------------------------------------
+   5. HEADER
+   ---------------------------------------------------------------- */
+.header {
+  background:    var(--white);
+  box-shadow:    var(--shadow-sm);
+  padding:       var(--spacing-lg) 0;
+}
+
+.header__container {
+  width:        100%;
+  max-width:    1200px;
+  margin:       0 auto;
+  padding:      0 var(--spacing-sm);
+  text-align:   center;
+}
+
+.header__title {
+  font-size:   2rem;
+  font-weight: 800;
+  color:       var(--primary);
+  line-height: 1.2;
+}
+
+.header__subtitle {
+  margin-top: var(--spacing-xs);
+  font-size:  1rem;
+  color:      var(--text-light);
+}
+
+/* ----------------------------------------------------------------
+   6. MAIN LAYOUT
+   ---------------------------------------------------------------- */
+.main {
+  max-width:    800px;
+  margin:       var(--spacing-lg) auto;
+  padding:      0 var(--spacing-sm);
+  display:      flex;
+  flex-direction: column;
+  gap:          var(--spacing-lg);
+}
+
+/* ----------------------------------------------------------------
+   7. CALCULATOR CARD
+   ---------------------------------------------------------------- */
+.calculator {
+  background:    var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow:    var(--shadow-md);
+  padding:       var(--spacing-lg);
+}
+
+/* ----------------------------------------------------------------
+   8. FORM GROUPS
+   ---------------------------------------------------------------- */
+.form__group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form__label {
+  display:       block;
+  font-weight:   700;
+  margin-bottom: var(--spacing-xs);
+  color:         var(--text);
+  font-size:     0.95rem;
+}
+
+.form__input {
+  display:       block;
+  width:         100%;
+  padding:       0.65rem var(--spacing-sm);
+  font-size:     1rem;
+  font-family:   inherit;
+  color:         var(--text);
+  background:    var(--white);
+  border:        1.5px solid #d1d5db;
+  border-radius: var(--radius);
+  outline:       none;
+  transition:    border-color 0.2s, box-shadow 0.2s;
+}
+
+.form__input:focus {
+  border-color: var(--primary);
+  box-shadow:   0 0 0 3px rgba(16, 185, 129, 0.20);
+}
+
+.form__input--readonly {
+  background: var(--bg);
+  color:      var(--text-light);
+  cursor:     not-allowed;
+}
+
+.form__helper-text {
+  margin-top: 0.35rem;
+  font-size:  0.82rem;
+  color:      var(--text-light);
+}
+
+/* ----------------------------------------------------------------
+   9. CHECKBOX
+   ---------------------------------------------------------------- */
+.form__group--checkbox {
+  display:     flex;
+  align-items: center;
+  gap:         0.5rem;
+  margin-top:  calc(-1 * var(--spacing-xs));
+}
+
+.form__checkbox {
+  width:  1.1rem;
+  height: 1.1rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form__label--checkbox {
+  display:     inline;
+  font-weight: 500;
+  margin:      0;
+  cursor:      pointer;
+}
+
+/* ----------------------------------------------------------------
+   10. TRANSPORT MODE
+   ---------------------------------------------------------------- */
+.transport {
+  border:        none;
+  margin-bottom: var(--spacing-md);
+}
+
+.transport__legend {
+  font-size:     0.95rem;
+  font-weight:   700;
+  color:         var(--text);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Mobile: 2 columns — override to 4 columns on desktop */
+.transport__grid {
+  display:               grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:                   var(--spacing-sm);
+}
+
+/* Hide native radio input but keep it accessible */
+.transport__input {
+  position: absolute;
+  opacity:  0;
+  width:    0;
+  height:   0;
+  pointer-events: none;
+}
+
+/* Card label */
+.transport__option {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content: center;
+  gap:            0.4rem;
+  padding:        var(--spacing-sm);
+  border:         1.5px solid #d1d5db;
+  border-radius:  var(--radius);
+  background:     var(--white);
+  cursor:         pointer;
+  text-align:     center;
+  transition:     border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  user-select:    none;
+}
+
+.transport__option:hover {
+  transform:  translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.transport__icon {
+  font-size:   3rem;
+  line-height: 1;
+}
+
+.transport__label {
+  font-size:   0.875rem;
+  font-weight: 600;
+  color:       var(--text);
+}
+
+/* Checked state via :has() — selects the label when its input is checked */
+.transport__option:has(.transport__input:checked) {
+  border:     2px solid var(--primary);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  background: rgba(16, 185, 129, 0.04);
+}
+
+/* ----------------------------------------------------------------
+   11. SUBMIT BUTTON
+   ---------------------------------------------------------------- */
+.form__submit {
+  display:       block;
+  width:         100%;
+  padding:       0.8rem var(--spacing-md);
+  font-size:     1rem;
+  font-weight:   700;
+  font-family:   inherit;
+  color:         var(--white);
+  background:    var(--primary);
+  border:        none;
+  border-radius: var(--radius);
+  cursor:        pointer;
+  transition:    background 0.2s, transform 0.15s, box-shadow 0.2s;
+  margin-top:    var(--spacing-md);
+}
+
+.form__submit:hover {
+  background:  var(--secondary);
+  transform:   translateY(-2px);
+  box-shadow:  var(--shadow-md);
+}
+
+.form__submit:active {
+  transform:   translateY(0);
+  box-shadow:  none;
+}
+
+.form__submit:disabled {
+  background: #9ca3af;
+  cursor:     not-allowed;
+  transform:  none;
+  box-shadow: none;
+}
+
+/* ----------------------------------------------------------------
+   12. SPINNER
+   ---------------------------------------------------------------- */
+/* Spinner genérico (standalone) */
+.spinner {
+  display:          inline-block;
+  width:            40px;
+  height:           40px;
+  border:           4px solid rgba(16, 185, 129, 0.20);
+  border-top-color: var(--primary);
+  border-radius:    50%;
+  animation:        spin 0.8s linear infinite;
+  vertical-align:   middle;
+}
+
+/* Spinner pequeno — dentro de botões */
+.form__submit .spinner {
+  width:        18px;
+  height:       18px;
+  border-width: 2.5px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ----------------------------------------------------------------
+   13. SEÇÕES DE RESULTADO — wrappers
+   ---------------------------------------------------------------- */
+.results,
+.comparison,
+.carbon-credits {
+  background:    var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow:    var(--shadow-md);
+  padding:       var(--spacing-lg);
+  animation:     fadeInUp 0.4s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ----------------------------------------------------------------
+   14. RESULTS — cartões de resultado
+   ---------------------------------------------------------------- */
+
+/* Grid responsivo: 1 coluna mobile, 2 colunas ≥ 480px */
+.results__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   var(--spacing-sm);
+}
+
+.results__card {
+  background:    var(--bg);
+  border:        1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding:       var(--spacing-sm) var(--spacing-md);
+}
+
+/* Cartão de destaque — emissão principal */
+.results__card--highlight {
+  background:   linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: var(--accent);
+}
+
+/* Cartão de economia */
+.results__card--savings {
+  background:   linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: var(--info);
+}
+
+.results__card-label {
+  display:       block;
+  font-size:     0.78rem;
+  font-weight:   600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:         var(--text-light);
+  margin-bottom: 0.35rem;
+}
+
+/* Rota: origem → destino */
+.results__route {
+  display:     flex;
+  align-items: center;
+  flex-wrap:   wrap;
+  gap:         0.4rem;
+}
+
+.results__city {
+  font-size:   1rem;
+  font-weight: 700;
+  color:       var(--text);
+}
+
+.results__arrow {
+  font-size: 1.1rem;
+  color:     var(--primary);
+  font-weight: 700;
+}
+
+/* Valores numéricos */
+.results__value {
+  font-size:   1.5rem;
+  font-weight: 800;
+  color:       var(--text);
+  line-height: 1.1;
+}
+
+.results__value--large {
+  font-size: 2rem;
+  color:     var(--secondary);
+}
+
+.results__value--green {
+  color: var(--primary);
+}
+
+.results__unit {
+  font-size:   0.85rem;
+  font-weight: 500;
+  color:       var(--text-light);
+  margin-left: 0.25rem;
+}
+
+/* Modal de transporte no cartão */
+.results__transport {
+  display:     flex;
+  align-items: center;
+  gap:         0.6rem;
+}
+
+.results__transport-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.results__transport-label {
+  font-size:   1.1rem;
+  font-weight: 700;
+  color:       var(--text);
+}
+
+.results__savings-pct {
+  font-size:  0.85rem;
+  color:      var(--info);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* ----------------------------------------------------------------
+   15. COMPARISON — comparação entre modais
+   ---------------------------------------------------------------- */
+.comparison__list {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--spacing-sm);
+  margin-bottom:  var(--spacing-md);
+}
+
+.comparison__item {
+  padding:       var(--spacing-sm) var(--spacing-md);
+  border:        1.5px solid #e5e7eb;
+  border-radius: var(--radius);
+  background:    var(--bg);
+  transition:    border-color 0.2s, box-shadow 0.2s;
+}
+
+.comparison__item--selected {
+  border-color: var(--primary);
+  background:   rgba(16, 185, 129, 0.04);
+  box-shadow:   0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+/* Cabeçalho do item */
+.comparison__header {
+  display:     flex;
+  align-items: center;
+  gap:         0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.comparison__icon {
+  font-size:   1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.comparison__info {
+  display:        flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.comparison__label {
+  font-size:   0.95rem;
+  font-weight: 700;
+  color:       var(--text);
+}
+
+.comparison__emission {
+  font-size: 0.82rem;
+  color:     var(--text-light);
+}
+
+/* Badge "Selecionado" */
+.comparison__badge {
+  font-size:     0.72rem;
+  font-weight:   700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color:         var(--white);
+  background:    var(--primary);
+  padding:       0.2rem 0.55rem;
+  border-radius: 99px;
+  white-space:   nowrap;
+}
+
+/* Barra de progresso */
+.comparison__bar-track {
+  height:        10px;
+  background:    #e5e7eb;
+  border-radius: 99px;
+  overflow:      hidden;
+  margin-bottom: 0.4rem;
+}
+
+.comparison__bar-fill {
+  height:        100%;
+  border-radius: 99px;
+  transition:    width 0.6s ease;
+  min-width:     2px; /* garante barra visível para emissão zero */
+}
+
+/* Estatísticas abaixo da barra */
+.comparison__stats {
+  text-align: right;
+}
+
+.comparison__pct {
+  font-size:   0.78rem;
+  font-weight: 600;
+  color:       var(--text-light);
+}
+
+/* Caixa de dica */
+.comparison__tip {
+  background:    #fffbeb;
+  border:        1px solid #fde68a;
+  border-radius: var(--radius);
+  padding:       var(--spacing-sm) var(--spacing-md);
+  font-size:     0.875rem;
+  color:         #92400e;
+  line-height:   1.6;
+}
+
+/* ----------------------------------------------------------------
+   16. CARBON CREDITS — créditos de carbono
+   ---------------------------------------------------------------- */
+.carbon-credits__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   var(--spacing-sm);
+  margin-bottom:         var(--spacing-md);
+}
+
+.carbon-credits__card {
+  background:    var(--bg);
+  border:        1px solid #e5e7eb;
+  border-radius: var(--radius);
+  padding:       var(--spacing-md);
+  text-align:    center;
+}
+
+.carbon-credits__card-label {
+  display:       block;
+  font-size:     0.78rem;
+  font-weight:   600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:         var(--text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.carbon-credits__value {
+  font-size:   2.2rem;
+  font-weight: 800;
+  color:       var(--primary);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.carbon-credits__value--currency {
+  color: var(--secondary);
+}
+
+.carbon-credits__helper {
+  font-size:  0.82rem;
+  color:      var(--text-light);
+  line-height: 1.5;
+}
+
+/* Caixa informativa */
+.carbon-credits__info {
+  background:    #f0fdf4;
+  border:        1px solid #bbf7d0;
+  border-radius: var(--radius);
+  padding:       var(--spacing-sm) var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.carbon-credits__info-title {
+  font-size:     0.95rem;
+  font-weight:   700;
+  color:         var(--secondary);
+  margin-bottom: 0.4rem;
+}
+
+.carbon-credits__info-text {
+  font-size:  0.875rem;
+  color:      #374151;
+  line-height: 1.65;
+}
+
+/* Botão de compensação */
+.carbon-credits__actions {
+  text-align: center;
+}
+
+.carbon-credits__btn {
+  display:       inline-block;
+  padding:       0.75rem var(--spacing-lg);
+  font-size:     1rem;
+  font-weight:   700;
+  font-family:   inherit;
+  color:         var(--white);
+  background:    var(--primary);
+  border:        none;
+  border-radius: var(--radius);
+  cursor:        pointer;
+  transition:    background 0.2s, transform 0.15s;
+}
+
+.carbon-credits__btn:hover:not(:disabled) {
+  background: var(--secondary);
+  transform:  translateY(-2px);
+}
+
+.carbon-credits__btn:disabled {
+  background: #9ca3af;
+  cursor:     not-allowed;
+}
+
+/* ----------------------------------------------------------------
+   17. FOOTER
+   ---------------------------------------------------------------- */
+.footer {
+  text-align:  center;
+  padding:     var(--spacing-md) var(--spacing-sm);
+  color:       var(--text-light);
+  font-size:   0.85rem;
+}
+
+.footer__credits {
+  opacity: 0.85;
+}
+
+/* ----------------------------------------------------------------
+   18. RESPONSIVE — Desktop (≥ 480px) e Desktop largo (≥ 768px)
+   ---------------------------------------------------------------- */
+
+/* Tablets pequenos e acima */
+@media (min-width: 480px) {
+  .results__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Destaque de emissão ocupa linha inteira */
+  .results__card--highlight {
+    grid-column: 1 / -1;
+  }
+
+  .carbon-credits__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+  .header__title {
+    font-size: 2.5rem;
+  }
+
+  .transport__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .calculator {
+    padding: var(--spacing-xl);
+  }
+
+  .main {
+    padding: 0 var(--spacing-md);
+    margin:  var(--spacing-xl) auto;
+  }
+
+  .results,
+  .comparison,
+  .carbon-credits {
+    padding: var(--spacing-xl);
+  }
+}

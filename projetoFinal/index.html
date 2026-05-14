@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Calcule as emissões de CO² geradas pelo seu transporte entre cidades."
+    />
+    <title>🌿 Calculadora de Emissões de CO²</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="header">
+      <div class="header__container">
+        <h1 class="header__title">🌿 Calculadora de Emissões de CO²</h1>
+        <p class="header__subtitle">
+          Descubra o impacto ambiental das suas viagens e compare as emissões
+          entre diferentes meios de transporte.
+        </p>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main">
+      <section class="calculator">
+        <form id="calculator-form" class="calculator__form" novalidate>
+
+          <!-- Datalist compartilhado (populado via JavaScript) -->
+          <datalist id="cities-list"></datalist>
+
+          <!-- Origem -->
+          <div class="form__group">
+            <label class="form__label" for="origin">Cidade de Origem</label>
+            <input
+              id="origin"
+              class="form__input"
+              type="text"
+              list="cities-list"
+              placeholder="Digite a cidade de origem"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <!-- Destino -->
+          <div class="form__group">
+            <label class="form__label" for="destination"
+              >Cidade de Destino</label
+            >
+            <input
+              id="destination"
+              class="form__input"
+              type="text"
+              list="cities-list"
+              placeholder="Digite a cidade de destino"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <!-- Distância -->
+          <div class="form__group">
+            <label class="form__label" for="distance">
+              Distância (km)
+            </label>
+            <input
+              id="distance"
+              class="form__input form__input--readonly"
+              type="number"
+              min="0"
+              placeholder="0"
+              readonly
+            />
+            <p class="form__helper-text">
+              A distância será preenchida automaticamente
+            </p>
+          </div>
+
+          <!-- Inserir distância manualmente -->
+          <div class="form__group form__group--checkbox">
+            <input
+              id="manual-distance"
+              class="form__checkbox"
+              type="checkbox"
+            />
+            <label class="form__label form__label--checkbox" for="manual-distance">
+              Inserir distância manualmente
+            </label>
+          </div>
+
+          <!-- Modo de Transporte -->
+          <fieldset class="transport">
+            <legend class="transport__legend">Modo de Transporte</legend>
+
+            <div class="transport__grid">
+
+              <!-- Bicicleta -->
+              <label class="transport__option" for="transport-bicycle">
+                <input
+                  id="transport-bicycle"
+                  class="transport__input"
+                  type="radio"
+                  name="transport"
+                  value="bicycle"
+                />
+                <span class="transport__icon" aria-hidden="true">🚲</span>
+                <span class="transport__label">Bicicleta</span>
+              </label>
+
+              <!-- Carro -->
+              <label class="transport__option" for="transport-car">
+                <input
+                  id="transport-car"
+                  class="transport__input"
+                  type="radio"
+                  name="transport"
+                  value="car"
+                  checked
+                />
+                <span class="transport__icon" aria-hidden="true">🚗</span>
+                <span class="transport__label">Carro</span>
+              </label>
+
+              <!-- Ônibus -->
+              <label class="transport__option" for="transport-bus">
+                <input
+                  id="transport-bus"
+                  class="transport__input"
+                  type="radio"
+                  name="transport"
+                  value="bus"
+                />
+                <span class="transport__icon" aria-hidden="true">🚌</span>
+                <span class="transport__label">Ônibus</span>
+              </label>
+
+              <!-- Caminhão -->
+              <label class="transport__option" for="transport-truck">
+                <input
+                  id="transport-truck"
+                  class="transport__input"
+                  type="radio"
+                  name="transport"
+                  value="truck"
+                />
+                <span class="transport__icon" aria-hidden="true">🚛</span>
+                <span class="transport__label">Caminhão</span>
+              </label>
+
+            </div>
+          </fieldset>
+
+          <!-- Botão de envio -->
+          <button class="form__submit" type="submit">
+            Calcular Emissão
+          </button>
+
+        </form>
+      </section>
+
+      <!-- ===================== RESULTS ===================== -->
+
+      <!-- Resultado da emissão -->
+      <section id="results" class="results hidden" aria-live="polite">
+        <div id="results-content" class="results__content"></div>
+      </section>
+
+      <!-- Comparação entre transportes -->
+      <section id="comparison" class="comparison hidden" aria-live="polite">
+        <div id="comparison-content" class="comparison__content"></div>
+      </section>
+
+      <!-- Créditos de carbono -->
+      <section
+        id="carbon-credits"
+        class="carbon-credits hidden"
+        aria-live="polite"
+      >
+        <div
+          id="carbon-credits-content"
+          class="carbon-credits__content"
+        ></div>
+      </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <p class="footer__credits">
+        Desenvolvido com Copilot para a DIO | Projeto by Camila Correia &mdash;
+        Frontend Developer
+      </p>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="js/routes-data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
